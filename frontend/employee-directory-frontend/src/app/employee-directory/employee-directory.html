@@ -4,37 +4,44 @@
     <p>Manage and view all employees in your organization</p>
   </div>
 
-  <div class="filter-container">
-    <div class="search-field">
-      <input type="text" placeholder="Search by name, email or department">
+  <div class="toolbar">
+    <div class="search-box">
+      <input type="text" placeholder="Search by name, email or department..."
+      (input) = "onSearch($any($event.target).value)">
     </div>
-    <div class="filter-dropdown">
-      <select >
+    <div class="filters">
+      <select [(ngModel)] = "filterDepartmnet">
         <option value="ALL">All Department</option>
        @for (department of departments; track department){
-          <option value="{{department}}">{{ department }}</option>
+          <option [value]="department">{{ department }}</option>
         }
       </select>
     </div>
 
-    <div class="filter-dropdown">
-      <select >
+    <div class="filters">
+      <select [(ngModel)] = "filterStatus">
         <option value="ALL">All Statuses</option>
        @for (status of statuses; track status){
-          <option value="{{status}}">{{ status }}</option>
+          <option [value]="status">{{ status }}</option>
         }
       </select>
     </div>
 
-    <div class="filter-dropdown">
-      <select >
+    <div class="filters">
+      <select [(ngModel)] = "filterLocation">
         <option value="ALL">All Locations</option>
        @for (location of locations; track location){
-          <option value="{{location}}">{{ location }}</option>
+          <option [value]="location">{{ location }}</option>
         }
       </select>
     </div>
   </div>
+
+  <div class="displaycount">
+    <span>Showing {{ employees().length }} of {{ allEmployees().length }} employees</span>
+  </div>
+  
+  <br>
 
   @if(isLoading()){
     <div class="spinning-container">
@@ -76,8 +83,8 @@
                 <td>
                   <span class="status-badge" [class] = "'status-' + employee.status"> {{employee.status}} </span>
                 </td>
-                <td>${{employee.salary}}</td>
-                <td>{{employee.joinDate}}</td>
+                <td>{{employee.salary | currency}}</td>
+                <td>{{employee.joinDate | date: 'mediumDate'}}</td>
                 <td>
                   <div class="actions">
                     <button class="btn-view">View</button>
