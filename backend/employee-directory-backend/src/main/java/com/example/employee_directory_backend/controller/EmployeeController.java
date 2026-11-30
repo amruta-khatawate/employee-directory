@@ -1,6 +1,8 @@
 package com.example.employee_directory_backend.controller;
 
 import com.example.employee_directory_backend.model.Employee;
+import com.example.employee_directory_backend.request_responseDTOs.EmployeeRequestDTO;
+import com.example.employee_directory_backend.request_responseDTOs.EmployeeResponseDTO;
 import com.example.employee_directory_backend.service.EmployeeService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@CrossOrigin
 //@RequestMapping("/api")
 public class EmployeeController {
 
@@ -26,14 +29,16 @@ public class EmployeeController {
     }
 
     @GetMapping("/employees")
-    public ResponseEntity<List<Employee>> getEmployees(){
+    public ResponseEntity<List<EmployeeResponseDTO>> getEmployees(){
         return new ResponseEntity<>(employeeService.getEmployees(), HttpStatus.OK);
 
     }
 
     @GetMapping("/employee/{id}")
-    public ResponseEntity<Employee> getEmployeeById(@PathVariable int id){
-        return new ResponseEntity<>(employeeService.getEmployeeById(id), HttpStatus.OK);
+    public ResponseEntity<EmployeeResponseDTO> getEmployeeById(@PathVariable int id){
+        EmployeeResponseDTO Employee = employeeService.getEmployeeById(id);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(Employee);
     }
 
     @DeleteMapping("/employee/{id}")
@@ -43,16 +48,18 @@ public class EmployeeController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    @PostMapping("employee")
-    public ResponseEntity<Employee> createEmployee(@Valid @RequestBody Employee employee){
-        Employee emp = employeeService.createEmployee(employee);
+    @PostMapping("/employee")
+    public ResponseEntity<EmployeeResponseDTO> createEmployee(@Valid @RequestBody EmployeeRequestDTO employeeRequestDTO){
+        EmployeeResponseDTO employee = employeeService.createEmployee(employeeRequestDTO);
 
-        return new ResponseEntity<>(emp, HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(employee);
     }
 
     @PutMapping("/employee/{id}")
-    public ResponseEntity<Employee> updateEmployeeById(@Valid @RequestBody Employee employee, @PathVariable int id){
-        Employee updatedEmployee = employeeService.updateEmployee(id, employee);
-        return new ResponseEntity<>(updatedEmployee, HttpStatus.OK);
+    public ResponseEntity<EmployeeResponseDTO> updateEmployeeById(@Valid @RequestBody EmployeeRequestDTO employeeRequestDTO, @PathVariable int id){
+        EmployeeResponseDTO updatedEmployee = employeeService.updateEmployee(id, employeeRequestDTO);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(updatedEmployee);
     }
 }

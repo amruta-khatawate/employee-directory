@@ -21,20 +21,14 @@ public class Employee {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    @NotBlank
-    @NotNull
     private String firstName;
     private String lastName;
-    @Email(message = "Please provide a valid email")
-    @NotBlank(message = "Email is required")
     @Column(unique = true, nullable = false)
     private String email;
     @Column(nullable = false, unique = true)
-    @NotBlank
     private String phone;
     private String department;
     private String designation;
-    @Positive
     private BigDecimal salary;
     private Date joinDate;
     private String status;
