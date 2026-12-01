@@ -27,21 +27,11 @@ export class EmployeeDirectory implements OnInit{
   employees = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();
     const employees = this.allEmployees();
-    // const department = this.filterDepartmnet();
-    // const status = this.filterStatus();
-    // const location = this.filterLocation();
-    // console.log(department + status + location)
 
     if (!term) {
       return employees;
     }
-    // if(department || status || location){
-    //   return employees.filter((employee : Employee) => {
-    //     (department === 'ALL' || employee.department === department) &&
-    //     (status === 'ALL' || employee.status === status) &&
-    //     (location === 'ALL' ||employee.location === location) 
-    //   })
-    // }
+
     return employees.filter((employee: Employee) => 
       employee.firstName.toLowerCase().includes(term) ||
       employee.lastName.toLowerCase().includes(term) ||
@@ -100,9 +90,9 @@ export class EmployeeDirectory implements OnInit{
     statuses : string[] = ['Active', 'On-Leave', 'Terminated'];
 
 
-    onSearch(term : string) : void{
-      this.searchSubject.next(term);
-    }
+  onSearch(term : string) : void{
+    this.searchSubject.next(term);
+  }
   
 }
 
