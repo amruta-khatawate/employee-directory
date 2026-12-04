@@ -17,31 +17,15 @@ export class EmployeeDirectory implements OnInit{
 
   private employeeService : EmployeeApiServices = inject(EmployeeApiServices);
   private searchSubject : Subject<string> = new Subject<string>();
-  allEmployees = signal<Employee[]>([]);
-  searchTerm = signal('');
   filterDepartmnet = signal('ALL');
   filterStatus = signal('ALL');
   filterLocation = signal('ALL');
-
-
-  employees = computed(() => {
-    const term = this.searchTerm().trim().toLowerCase();
-    const employees = this.allEmployees();
-
-    if (!term) {
-      return employees;
-    }
-
-    return employees.filter((employee: Employee) => 
-      employee.firstName.toLowerCase().includes(term) ||
-      employee.lastName.toLowerCase().includes(term) ||
-      employee.department.toLowerCase().includes(term) ||
-      employee.email.toLowerCase().includes(term) || 
-      employee.location.toLocaleLowerCase().includes(term) 
-      
-    );
-  });
   isLoading = signal(true);
+  totalCount : number = 0;
+  errorMessage : string = '';
+
+
+  employees = signal<Employee[]>([]);
 
   ngOnInit(): void {
     this.searchSubject.pipe(
@@ -49,21 +33,43 @@ export class EmployeeDirectory implements OnInit{
       distinctUntilChanged()
     ).subscribe(
       (term) => {
-        this.searchTerm.set(term);
+        this.employeeService.setSearchTerm(term);
+        this.refreshEmployees();
       }
     );
 
     this.employeeService.getEmployees().subscribe({
       next:(response : Employee[]) => {
-        this.allEmployees.set(response);
+        this.employeeService.setEmployees(response);
+         this.refreshEmployees();
+         this.totalCount = response.length;
         this.isLoading.set(false);
       },
       error:(error : any) => {
         console.error("Error fecthing the Employee list" + error);
+        this.errorMessage = "Error fetching the Employee list. Please try again later.";
         this.isLoading.set(false);
       }
       
     })
+  }
+
+
+  private refreshEmployees() : void {
+    this.employees.set(this.employeeService.getFilteredAndSortedEmployees());
+  }
+
+  get sortColumn() : string{
+    return this.employeeService.getSortColumn();
+  }
+
+  get sortDirection() : 'asc' | 'desc'{
+    return this.employeeService.getSortDirection();
+  }
+
+  onSort(column : string) : void{
+    this.employeeService.setSort(column);
+    this.refreshEmployees();
   }
 
   departments: string[] = ['Engineering', 'Marketing', 'Sales', 'HR', 'Finance', 'Operations'];

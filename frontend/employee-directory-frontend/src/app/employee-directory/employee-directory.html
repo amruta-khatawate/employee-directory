@@ -38,12 +38,15 @@
   </div>
 
   <div class="displaycount">
-    <span>Showing {{ employees().length }} of {{ allEmployees().length }} employees</span>
+    <span>Showing {{ employees().length }} of {{ employees().length }} employees</span>
   </div>
   
   <br>
-
-  @if(isLoading()){
+  @if(errorMessage){
+    <div class="error-message">
+      <p>{{ errorMessage }}</p>
+    </div>
+  }@else if(isLoading()){
     <div class="spinning-container">
       <div class="spinning-loading"></div>
       <p>Loading Employee....</p>
@@ -54,14 +57,126 @@
       <table class="employee-table">
         <thead>
           <tr>
-            <td>EMPLOYEE</td>
-            <td>EMAIL</td>
-            <td>DEPARTMENT</td>
-            <td>DESIGNATION</td>
-            <td>LOCATION</td>
-            <td>STATUS</td>
-            <td>SALARY</td>
-            <td>JOIN DATE</td>
+            <td class="sortable" (click)="onSort('firstName')">
+              EMPLOYEE
+              @if(sortColumn !== 'firstName'){
+                <span class="sort-indicator" aria-hidden="true">&#8597;</span>
+              }
+              @if(sortColumn === 'firstName'){
+                <span class="sort-indicator active">
+                  @if(sortDirection === 'asc') {
+                    &#8593;
+                  } @else {
+                    &#8595; 
+                  }
+                </span>
+              }
+            </td>
+            <td class="sortable" (click)="onSort('email')">
+              EMAIL
+              @if(sortColumn !== 'email'){
+                <span class="sort-indicator" aria-hidden="true">&#8597;</span>
+              }
+              @if(sortColumn === 'email'){
+                <span class="sort-indicator active">
+                  @if(sortDirection === 'asc') {
+                    &#8593;
+                  } @else {
+                    &#8595; 
+                  }
+                </span>
+              }
+            </td>
+            <td class="sortable" (click)="onSort('department')">
+              DEPARTMENT
+              @if(sortColumn !== 'department'){
+                <span class="sort-indicator" aria-hidden="true">&#8597;</span>
+              }
+              @if(sortColumn === 'department'){
+                <span class="sort-indicator active">
+                  @if(sortDirection === 'asc') {
+                    &#8593;
+                  } @else {
+                    &#8595; 
+                  }
+                </span>
+              }
+            </td>
+            <td class="sortable" (click)="onSort('designation')">
+              DESIGNATION
+              @if(sortColumn !== 'designation'){
+                <span class="sort-indicator" aria-hidden="true">&#8597;</span>
+              }
+              @if(sortColumn === 'designation'){
+                <span class="sort-indicator active">
+                  @if(sortDirection === 'asc') {
+                    &#8593;
+                  } @else {
+                    &#8595; 
+                  }
+                </span>
+              }
+            </td>
+            <td class="sortable" (click)="onSort('location')">
+              LOCATION
+              @if(sortColumn !== 'location'){
+                <span class="sort-indicator" aria-hidden="true">&#8597;</span>
+              }
+              @if(sortColumn === 'location'){
+                <span class="sort-indicator active">
+                  @if(sortDirection === 'asc') {
+                    &#8593;
+                  } @else {
+                    &#8595; 
+                  }
+                </span>
+              }
+            </td>
+            <td class="sortable" (click)="onSort('status')">
+              STATUS
+              @if(sortColumn !== 'status'){
+                <span class="sort-indicator" aria-hidden="true">&#8597;</span>
+              }
+              @if(sortColumn === 'status'){
+                <span class="sort-indicator active">
+                  @if(sortDirection === 'asc') {
+                    &#8593;
+                  } @else {
+                    &#8595; 
+                  }
+                </span>
+              }
+            </td>
+            <td class="sortable" (click)="onSort('salary')">
+              SALARY
+              @if(sortColumn !== 'salary'){
+                <span class="sort-indicator" aria-hidden="true">&#8597;</span>
+              }
+              @if(sortColumn === 'salary'){
+                <span class="sort-indicator active">
+                  @if(sortDirection === 'asc') {
+                    &#8593;
+                  } @else {
+                    &#8595; 
+                  }
+                </span>
+              }
+            </td>
+            <td class="sortable" (click)="onSort('joinDate')">
+              JOIN DATE
+              @if(sortColumn !== 'joinDate'){
+                <span class="sort-indicator" aria-hidden="true">&#8597;</span>
+              }
+              @if(sortColumn === 'joinDate'){
+                <span class="sort-indicator active">
+                  @if(sortDirection === 'asc') {
+                    &#8593;
+                  } @else {
+                    &#8595; 
+                  }
+                </span>
+              }
+            </td>
             <td>ACTIONS</td>
           </tr>
         </thead>
